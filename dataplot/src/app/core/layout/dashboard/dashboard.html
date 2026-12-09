@@ -1,0 +1,35 @@
+<div class="flex h-screen bg-slate-50 text-slate-800">
+  <!-- Sidebar -->
+  <aside class="hidden w-64 flex-col border-r border-slate-200 bg-white md:flex">
+    <div class="flex h-16 items-center border-b border-slate-200 px-6 font-bold text-indigo-600">
+      DataPlot
+    </div>
+    <nav class="flex-1 space-y-1 p-4">
+      <a routerLink="/overview" routerLinkActive="bg-indigo-50 text-indigo-600"
+         class="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
+        Overview
+      </a>
+      <a routerLink="/analytics" routerLinkActive="bg-indigo-50 text-indigo-600"
+         class="flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100">
+        Analytics
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="flex flex-1 flex-col overflow-hidden">
+    <!-- Top Header -->
+    <header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
+      <h1 class="text-lg font-semibold">Dashboard</h1>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-slate-500">Username</span>
+        <div class="h-8 w-8 rounded-full bg-indigo-600 text-center leading-8 text-white text-xs font-bold">JD</div>
+      </div>
+    </header>
+
+    <!-- Routed Page Content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
