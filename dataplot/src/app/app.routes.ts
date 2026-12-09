@@ -4,7 +4,7 @@ import { Register } from './core/layout/register/register';
 
 export const routes: Routes = [
   //Default route
-  //{ path: '', redirectTo: 'register', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
 
   //Wildcard route
   { path: 'login', component: Login },
