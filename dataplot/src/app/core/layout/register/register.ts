@@ -7,14 +7,14 @@ import { RouterLink } from '@angular/router';
 })
 export class Register {
 
-      private fb = inject(FormBuilder);
+    private fb = inject(FormBuilder);
 
-  registerForm = this.fb.nonNullable.group({
-    fullName: ['', [Validators.required, Validators.minLength(2)]],
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
-    acceptTerms: [false, [Validators.requiredTrue]],
-  });
+    registerForm = this.fb.nonNullable.group({
+        fullName: ['', [Validators.required, Validators.minLength(2)]],
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(8)]],
+        acceptTerms: [false, [Validators.requiredTrue]],
+    });
 
   onSubmit(): void {
     if (this.registerForm.invalid) {
