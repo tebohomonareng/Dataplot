@@ -1,0 +1,48 @@
+trigger:
+  branches:
+    include:
+      - '*'
+
+pr:
+  branches:
+    include:
+      - '*'
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  nodeVersion: '22.x'
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
+steps:
+  - task: NodeTool@0
+    displayName: Use Node.js $(nodeVersion)
+    inputs:
+      versionSpec: $(nodeVersion)
+
+  - task: Cache@2
+    displayName: Cache npm packages
+    inputs:
+      key: 'npm | "$(Agent.OS)" | package-lock.json'
+      restoreKeys: |
+        npm | "$(Agent.OS)"
+      path: $(npm_config_cache)
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - script: npm test -- --watch=false
+    displayName: Run unit tests
+    env:
+      CI: true
+
+  - script: npm run build -- --configuration production
+    displayName: Build production application
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish build output
+    inputs:
+      targetPath: dist/dataplot/browser
+      artifact: dataplot
+      publishLocation: pipeline
